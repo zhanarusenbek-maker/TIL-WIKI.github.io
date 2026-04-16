@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Жоба паспорты</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --clr-bg-grad-1: #e0eafc;
+      --clr-bg-grad-2: #cfdef3;
+      --clr-primary: #1a4fa8;
+      --clr-secondary: #ff7e5f;
+      --clr-text-main: #334155;
+      --clr-text-title: #1e293b;
+    }
+
+    body {
+      background: linear-gradient(120deg, var(--clr-bg-grad-1) 0%, var(--clr-bg-grad-2) 100%);
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: var(--clr-text-main);
+    }
+
+    .lectures-container {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 50px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      animation: fadeInSlide 0.8s ease-out forwards;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 40px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--clr-primary), #3b82f6);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 4px 15px rgba(26, 79, 168, 0.3);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(26, 79, 168, 0.5);
+    }
+
+    h1.page-title {
+      text-align: center;
+      color: var(--clr-primary);
+      font-size: 2.8rem;
+      margin-bottom: 50px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(to right, transparent, rgba(26, 79, 168, 0.3), transparent) 1;
+      letter-spacing: 1px;
+    }
+
+    .doc-section {
+      margin-bottom: 50px;
+      padding: 40px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .doc-section:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    }
+
+
+    h2 {
+      color: var(--clr-text-title);
+      margin: 60px 0 25px;
+      font-size: 1.8rem;
+      position: relative;
+      padding-left: 20px;
+    }
+
+    h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 80%;
+      background: var(--clr-secondary);
+      border-radius: 10px;
+    }
+
+    h3 {
+      color: #475569;
+      margin: 30px 0 15px;
+      font-size: 1.4rem;
+    }
+
+    p {
+      line-height: 1.9;
+      margin-bottom: 20px;
+      font-size: 1.15rem;
+      text-align: justify;
+      word-break: break-word; /* Fixes overflowing long links */
+    }
+
+    div[style*="text-align:center"] {
+      margin: 40px 0;
+      transition: transform 0.4s ease;
+    }
+
+    div[style*="text-align:center"]:hover {
+      transform: scale(1.02);
+    }
+
+    img {
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+      max-width: 100%;
+    }
+
+    @keyframes fadeInSlide {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== ФОНОВЫЕ ЭЛЕМЕНТЫ (WOW EFFECT) ===== -->
+  <div class="bg-orb orb-1" aria-hidden="true" style="z-index:-2;"></div>
+  <div class="bg-orb orb-2" aria-hidden="true" style="z-index:-2;"></div>
+  
+  <div class="floating-letters" aria-hidden="true" style="opacity: 0.15; z-index: -1;">
+    <span style="--d:0s; --x:10%;">Ә</span>
+    <span style="--d:4s; --x:25%;">Ғ</span>
+    <span style="--d:2s; --x:40%;">Қ</span>
+    <span style="--d:6s; --x:60%;">Ң</span>
+    <span style="--d:3s; --x:75%;">Ө</span>
+    <span style="--d:7s; --x:85%;">Ұ</span>
+    <span style="--d:1s; --x:50%;">Ү</span>
+    <span style="--d:5s; --x:95%;">І</span>
+  </div>
+
+  <!-- Декоративные волны -->
+  <div class="header-waves" aria-hidden="true" style="position:fixed; top:0; left:0; width:100%; height:80px; z-index:-1; transform: rotate(180deg);">
+    <svg viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+      <defs>
+        <path id="gentle-wave-sec" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+      </defs>
+      <g class="parallax-waves">
+        <use href="#gentle-wave-sec" x="48" y="0" fill="rgba(26, 79, 168, 0.15)" />
+        <use href="#gentle-wave-sec" x="48" y="3" fill="rgba(26, 79, 168, 0.1)" />
+        <use href="#gentle-wave-sec" x="48" y="5" fill="rgba(26, 79, 168, 0.05)" />
+        <use href="#gentle-wave-sec" x="48" y="7" fill="rgba(26, 79, 168, 0.02)" />
+      </g>
+    </svg>
+  </div>
+  <div class="lectures-container">
+    <a href="index.html" class="back-btn">← Басты бетке қайту</a>
+    <h1 class="page-title">Жоба паспорты</h1>
+    
+    <!-- Авторлық құқық секциясы / PDF Document -->
+    <div class="doc-section" style="background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,249,255,0.95)); border: 2px solid #3b82f6; box-shadow: 0 10px 30px rgba(59,130,246,0.12);">
+      <h2 style="margin-top: 0; margin-bottom: 15px; color: #1e40af;">Авторлық құқық, Плагиат және ISBN</h2>
+      <p style="font-weight: 500; font-size: 1.1rem; color: #334155;">
+        Бұл жоба авторлық құқықпен қорғалған. Ресми құжатты, плагиат сараптамасын және тіркеу туралы мәліметті төмендегі батырма арқылы оқи аласыз.
+      </p>
+      <button onclick="openPdfModal()" class="back-btn" style="margin-top: 5px; margin-bottom: 0; background: linear-gradient(135deg, #10b981, #059669); padding: 14px 28px; font-size: 1.05rem; box-shadow: 0 6px 20px rgba(16,185,129,0.3); border: none; cursor: pointer;">
+        📄 Ресми құжатты ашу (PDF)
+      </button>
+    </div>
+
+    <div class="doc-section">
+      <h2>Тіл WIKI: Қазақ тілін тиімді оқыту кешені</h2>
+      <p>“Тіл WIKI: Қазақ тілін тиімді оқыту кешені” – қазіргі заманғы білім беру талаптарына сай жасалған инновациялық ресурс. Ол білімалушылардың тілдік дағдыларын жүйелі дамытуға, оқу процесін тиімді ұйымдастыруға және оқытушылардың кәсіби тәжірибесін байытуға бағытталған. Өнімнің басты ерекшелігі – тілдік ақпаратты WIKI форматында ұсынып, материалдың көрнекілігін, жинақылығын және қолжетімділігін қамтамасыз етуінде.</p>
+      <p>Техникалық және кәсіптік білім беру ұйымдарының жалпы білім  қазақ тілін оқытуға арналған көмекші құралдың жоқтың қасы екенін ескере отырып құрастырылған бұл жұмысымда қазақ тілі пәніне арналған оқу  жұмыс бағдарламасы басшылыққа алынды.</p>
+      <p>Өнімнің өзектілігі - болашақ педагогтерге қазақ тілін тек пән ретінде емес, күнделікті кәсіби қарым-қатынастың негізгі құралы ретінде меңгеруге мүмкіндік ұсынуында. Оқу үдерісіне жасанды интеллект пен WIKI форматындағы құрылымның енгізілуі - студенттердің өздігінен білім алуын, ақпаратты жүйелеуін және шығармашылықпен жұмыс істей алуын қамтамасыз етеді. Сонымен қатар қазіргі уақытта Қызылорда облысы аймағындағы өзекті мәселе - ерекше білім беруді қажет ететін білім алушыларға, оның ішінде көру қабілеті бұзылған балаларға арналған арнайы (түзету) мектеп-интернаты бола тұра, оны бітіруші түлектің маман болып қалыптасуына септігін тигізетін ТжКБ ұйымының жоқтығы.</p>
+      <p>Білім барлығына бірдей қолжетімді болуы керек. Атап көрсеткендей, көру қабілеті бұзылған балаларға арналған арнайы (түзету) мектеп-интернатының түлегі колледжге 1-курс студенті ретінде қабылданды. Білім алушы 9 жыл бойы Брайль қарпі негізінде білім алып келген. Колледж базасында бұл практика бірінші рет болды. Бұл проблеманы шешу үшін жұмыс оқу бағдарламасы негізінде арнайы тындалым материалдары жасақталып, кешенде QR код арқылы беріліп, студенттің қол жетімді білім алуына ықпал жасалды.</p>
+      <p>Оқу-әдістемелік құралдың жаңашылдығы тілдік материалдың WIKI құрылымында яғни; “оқы – түсін – қолдан – талда” қағидаты арқылы берілуі және  ерекше білім беруді қажет ететін білім алушылардың оқу үдерісін толық қолдауға бағытталған арнайы оқу материалдарының енгізілуі. Атап айтқанда, лекциялардың аудио форматта ұсынылуы және мүмкіндігі шектеулі студенттердің қажеттіліктеріне бейімделген арнайы тапсырмалардың кіріктірілуі оқу мазмұнын қабылдауды едәуір жеңілдетеді.</p>
+      <h3>Білім берудегі заманауи үрдістерге сәйкестігі:</h3>
+      <p>Цифрландыру және ашық білім беру кеңістігі. Жеке траектория бойынша оқыту (personalized learning). Геймификация, интерактивті тапсырмалар, мультимедиалық материалдар.  Жасанды интеллектпен жұмыс істеу дағдыларын қалыптастыру. Soft skills (коммуникация, сыни ойлау, креативтілік) дамыту. Құзыреттілікке бағытталған оқыту.</p>
+      <p>Өнімнің негізгі мақсаты  – колледж студенттеріне 10 сыныптағы қазақ тілін оқытудың ғылыми-әдістемелік негіздерін меңгерту, оқу үдерісін тиімді жоспарлау мен жүргізуге қажетті практикалық дағдыларды қалыптастыру.</p>
+      <h3>Міндеттері:</h3>
+      <p>10 сынып қазақ тілін оқыту әдістемесін инклюзивті білім беру талаптарына сай бейімдеп, ерекше білім беруді қажет ететін білім алушыларға қолжетімді, тиімді және тең білім алу мүмкіндігін қамтамасыз ету. Осы мақсатта оқу материалының аудио нұсқаларын, бейімделген тапсырмалар жүйесін және кәсіби бағдарланған әдістемелік бағыттарды қамтитын оқу-әдістемелік ресурстар әзірлеу көзделді.</p>
+      <h3>Гипотезасы:</h3>
+      <p>Егер қазақ тілін оқытуда WIKI форматындағы құрылым, цифрлық ресурстар, ЖИ құралдары және интерактивті тапсырмалар жүйесі тиімді қолданылса, онда студенттердің тілдік құзыреті, шығармашылық ойлауы және коммуникациялық дағдылары анағұрлым жоғары деңгейде қалыптасады.</p>
+      <h3>Зерттеу нысаны:</h3>
+      <p>Қазақ тілін ТжКБ ұйымдарында, білім беру платформаларында оқыту үдерісі.</p>
+      <h3>Зерттеу пәні:</h3>
+      <p>Тілді оқытуға арналған әдістемелер, WIKI форматындағы білім беру контенті және цифрлық ресурстарды қолдану технологиялары.</p>
+      <h3>Әдістері:</h3>
+      <p>талдау және сараптау әдісі,  салыстыру әдісі, жобалық және зерттеу әдісі, цифрлық және ЖИ құралдарын интеграциялау, интерактивті оқыту әдістері (кейс, дебат, рөлдік ойындар) және т.б.</p>
+      <h3>Өнім нәтижесі:</h3>
+      <p>“Тіл WIKI: Қазақ тілін тиімді оқыту” жобасы 2024 жылы ШТ-Д-24, И-И-24, ҚТЖ-24 оқу топтарында яғни колледждің 1-курстары үшін қолданылған мерзім ішінде білім алушылардың пәнге қызығушылығы мен оқу нәтижелеріне айтарлықтай оң өзгеріс енгізгені анық байқалды. Жоба аясында қолданылған әдістемелік тәсілдер студенттердің тілдік құзыреттілігін арттыруға тікелей ықпал етті. Алғашқы мониторинг нәтижелерімен салыстырғанда, үш оқу тобында да білім сапасы айтарлықтай көтерілді. Әсіресе мәтінді түсіну, сөздік қормен жұмыс, грамматикалық құрылымдарды дұрыс қолдану және коммуникативтік дағдылардың дамуы ерекше динамика көрсетті. Бұл – Тіл WIKI жүйесінде ұсынылған тапсырмалардың құрылымдық жүйелілігі мен практикалық қолжетімділігінің дәлелі.</p>
+      <div style="text-align:center">
+        <img src="passport_image1.png" style="display:inline-block; margin: 5px;" alt="chart part 1" />
+        <img src="passport_image2.png" style="display:inline-block; margin: 5px;" alt="chart part 2" />
+        <img src="passport_image3.png" style="display:inline-block; margin: 5px;" alt="chart part 3" />
+      </div>
+      <p>ШТ-Д-24, И-И-24 және ҚТ-Ж-24 топтарында өткізілген қорытынды диагностика білім сапасының жалпы орташа өсімін көрсетті. Оқу жетістіктері 15–28% аралығында жоғарылап, тілдік құзыреттілік көрсеткіштері тұрақты түрде өскені байқалды. Бұл — Тіл WIKI модулінің тиімділігі ғана емес, оның ұзақ мерзімді нәтижеге бағытталғанын дәлелдейді.</p>
+      <p>Сонымен қатар, өнімнің негізгі өзектілігі болып отырған көру қабілеті бұзылған балаларға арналған арнайы (түзету) мектеп-интернатының түлегінің пәнге қызығушылығы артып, бағдарламаны толық меңгеріп, оқу нәтижесінде айтарлықтай оң өзгеріс енгізгені анық байқалды. Жоба аясында қолданылған әдістемелік тәсілдер студенттердің тілдік құзыреттілігін арттыруға тікелей ықпал етті. Бағдарламаны тыңдалым дағдысы арқылы меңгерген Суденттің тілдік құзыреті, шығармашылық ойлауы және коммуникациялық дағдылары анағұрлым жоғары деңгейде қалыптасты.</p>
+      <p>Оқу жылы басында арнайы мектеп-интернатынан негізгі орта білімін алып келген студент өзін қалыпты ортада ыңғайсыз сезініп, оқшауланған болатын. Уақыт өте келе,  оның барлығымен бірдей білім алуына ешқандай кедергі жоқтығын сезді. Қолжетімді білім адамның мүмкіндігін кеңейтетін, кедергілерді жойып, армандарды жақындататын ізгі күш екенін дәлелдеді.  Қазіргі уақытта «Шаңырақ» дебат клубының мүшесі, колледждегі мүмкіндігі шектеулі студенттерді қолдау мақсатында құрылған «Болашақ» фракциясының спикері екенін мақтанышпен айта аламыз.</p>
+      <div style="text-align:center"><img src="passport_image4.jpeg" /></div>
+      <div style="text-align:center"><img src="passport_image5.jpeg" /></div>
+      <div style="text-align:center"><img src="passport_image6.jpeg" /></div>
+      <h3>Қорытынды</h3>
+      <p>Қорытындылай келе, “Тіл WIKI: Қазақ тілін тиімді оқыту кешені” – қазіргі заманғы білім беру талаптарына сай жасалған инновациялық ресурс. Ол тек білім көзі ғана емес, сонымен қатар тілдік құзыреттілікті жүйелі қалыптастыруға арналған жан-жақты әдістемелік қолдау құралы болып табылады.</p>
+      <p>Оқытушылар мен білімалушылар үшін бұл құрал заманауи оқыту тәжірибесін жетілдіруде сенімді көмекші әрі бағыттаушы болып қызмет етеді.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Modal -->
+<div id="pdfModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease;">
+  <div style="background: white; width: 90%; max-width: 1000px; height: 85vh; border-radius: 16px; position: relative; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.5); transform: translateY(20px); transition: transform 0.3s ease;" id="pdfModalContent">
+    <div style="background: linear-gradient(135deg, #1a4fa8, #3b82f6); padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; color: white;">
+      <h3 style="margin: 0; font-size: 1.2rem;">Авторлық құқық және ISBN құжаты</h3>
+      <button onclick="closePdfModal()" style="background: rgba(255,255,255,0.2); border: none; color: white; width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; transition: background 0.2s; display: flex; align-items: center; justify-content: center;">✕</button>
+    </div>
+    <div style="flex: 1; padding: 0;">
+      <iframe src="М.Мэметова атындаты Кызылорда педагогикалык жогары.pdf" style="width: 100%; height: 100%; border: none;"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openPdfModal() {
+    const modal = document.getElementById('pdfModal');
+    const content = document.getElementById('pdfModalContent');
+    modal.style.display = 'flex';
+    // Trigger reflow
+    void modal.offsetWidth;
+    modal.style.opacity = '1';
+    content.style.transform = 'translateY(0)';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePdfModal() {
+    const modal = document.getElementById('pdfModal');
+    const content = document.getElementById('pdfModalContent');
+    modal.style.opacity = '0';
+    content.style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }, 300);
+  }
+  
+  // Close on background click
+  document.getElementById('pdfModal').addEventListener('click', function(e) {
+    if(e.target === this) {
+      closePdfModal();
+    }
+  });
+</script>
+
+</body>
+</html>

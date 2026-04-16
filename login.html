@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Кіру – Тіл WIKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d2e6e 0%, #1a4fa8 50%, #0d2e6e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Orbs */
+    .orb {
+      position: fixed; border-radius: 50%;
+      filter: blur(80px); opacity: 0.35;
+      pointer-events: none;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 480px; height: 480px; background: radial-gradient(circle, #6ea8ff, #1a4fa8); top: -150px; left: -150px; }
+    .orb-2 { width: 360px; height: 360px; background: radial-gradient(circle, #fbbf24, #f97316); bottom: -100px; right: -100px; animation-delay: 5s; }
+    .orb-3 { width: 280px; height: 280px; background: radial-gradient(circle, #a78bfa, #7c3aed); top: 40%; left: 70%; animation-delay: 9s; }
+    @keyframes floatOrb { from { transform: translate(0, 0); } to { transform: translate(30px, 40px); } }
+
+    /* Floating letters */
+    .fl { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .fl span {
+      position: absolute; font-size: 4rem; font-weight: 900;
+      color: #fff; opacity: 0.04; bottom: -80px; left: var(--x, 50%);
+      animation: riseUp 16s ease-in infinite;
+      animation-delay: var(--d, 0s);
+    }
+    @keyframes riseUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.04; }
+      90%  { opacity: .02; }
+      100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+    }
+
+    /* Card */
+    .card {
+      position: relative; z-index: 10;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 28px;
+      padding: 48px 44px 44px;
+      width: 100%; max-width: 440px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+      animation: slideUp .6s cubic-bezier(.175,.885,.32,1.275) forwards;
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+    .logo { text-align: center; margin-bottom: 32px; }
+    .logo-icon { font-size: 3.2rem; display: block; margin-bottom: 8px; filter: drop-shadow(0 4px 12px rgba(255,255,255,.3)); }
+    .logo-title { font-size: 2rem; font-weight: 900; color: #fff; letter-spacing: 2px; }
+    .logo-title span { color: #ffd166; }
+    .logo-sub { font-size: .88rem; color: rgba(255,255,255,.65); margin-top: 4px; letter-spacing: .5px; }
+
+    .divider { height: 1px; background: rgba(255,255,255,.15); margin: 0 0 28px; }
+
+    .form-group { margin-bottom: 20px; }
+    .form-label {
+      display: block; font-size: .82rem; font-weight: 700;
+      color: rgba(255,255,255,.8); margin-bottom: 8px;
+      letter-spacing: .5px; text-transform: uppercase;
+    }
+    .form-input {
+      width: 100%; padding: 14px 18px;
+      border-radius: 14px; border: 1.5px solid rgba(255,255,255,.2);
+      background: rgba(255,255,255,.1);
+      color: #fff; font-family: 'Roboto', sans-serif; font-size: 1rem;
+      transition: all .25s ease; outline: none;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,.4); }
+    .form-input:focus {
+      border-color: rgba(255,209,102,.7);
+      background: rgba(255,255,255,.15);
+      box-shadow: 0 0 0 4px rgba(255,209,102,.15);
+    }
+
+    .pw-wrap { position: relative; }
+    .pw-wrap .form-input { padding-right: 48px; }
+    .pw-toggle {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: rgba(255,255,255,.5);
+      cursor: pointer; font-size: 1.1rem; transition: color .2s;
+    }
+    .pw-toggle:hover { color: #ffd166; }
+
+    .error-box {
+      background: rgba(220,38,38,.2); border: 1px solid rgba(220,38,38,.4);
+      border-radius: 12px; padding: 12px 16px;
+      color: #fca5a5; font-size: .88rem; font-weight: 600;
+      margin-bottom: 20px; display: none;
+      animation: shake .4s ease;
+    }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+    .btn-login {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #ffd166, #f97316);
+      color: #0d2e6e; font-weight: 900; font-size: 1.05rem; letter-spacing: .5px;
+      border: none; border-radius: 40px; cursor: pointer;
+      box-shadow: 0 6px 24px rgba(249,115,22,.4);
+      transition: all .3s cubic-bezier(.175,.885,.32,1.275);
+      margin-top: 8px;
+    }
+    .btn-login:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 32px rgba(249,115,22,.55); }
+    .btn-login:active { transform: translateY(0) scale(.98); }
+    .btn-login:disabled { opacity: .7; pointer-events: none; }
+
+    .footer-note { text-align: center; margin-top: 24px; font-size: .78rem; color: rgba(255,255,255,.4); }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+  <div class="fl" aria-hidden="true">
+    <span style="--x:8%;--d:0s">Ә</span><span style="--x:22%;--d:4s">Ғ</span>
+    <span style="--x:40%;--d:8s">Қ</span><span style="--x:58%;--d:2s">Ң</span>
+    <span style="--x:74%;--d:6s">Ө</span><span style="--x:88%;--d:10s">Ұ</span>
+    <span style="--x:50%;--d:3s">Ү</span><span style="--x:92%;--d:7s">І</span>
+  </div>
+
+  <div class="card" role="main">
+    <div class="logo">
+      <span class="logo-icon">📘</span>
+      <div class="logo-title">Тіл <span>WIKI</span></div>
+      <div class="logo-sub">Білім порталына кіріңіз</div>
+    </div>
+    <div class="divider"></div>
+
+    <div class="error-box" id="error-box" role="alert"></div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="username">👤 Логин</label>
+        <input
+          class="form-input" type="text" id="username"
+          placeholder="Логинді енгізіңіз" autocomplete="username"
+          required autofocus
+        />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">🔒 Пароль</label>
+        <div class="pw-wrap">
+          <input
+            class="form-input" type="password" id="password"
+            placeholder="Парольді енгізіңіз" autocomplete="current-password"
+            required
+          />
+          <button type="button" class="pw-toggle" id="pw-eye" aria-label="Парольді көрсету">👁</button>
+        </div>
+      </div>
+      <button class="btn-login" type="submit" id="btn-submit">Кіру →</button>
+    </form>
+
+    <p class="footer-note">© 2025 Тіл WIKI · М. Мәметова атындағы педагогикалық жоғары колледж</p>
+  </div>
+
+  <script>
+    /* =============================================
+       SELF-CONTAINED AUTH — не зависит от auth.js
+       ============================================= */
+    const USERS_KEY   = 'til-wiki-users';
+    const SESSION_KEY = 'til-wiki-session';
+
+    // 1. Всегда гарантируем наличие admin
+    function ensureAdmin() {
+      let users = [];
+      try { users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch(e) { users = []; }
+      if (!Array.isArray(users)) users = [];
+      if (!users.find(function(u) { return u.username === 'admin'; })) {
+        users.push({
+          id: 'USR-ADMIN',
+          username: 'admin',
+          password: 'admin',
+          role: 'admin',
+          name: 'Администратор',
+          createdAt: new Date().toISOString()
+        });
+        try { localStorage.setItem(USERS_KEY, JSON.stringify(users)); } catch(e) {}
+      }
+      return users;
+    }
+
+    // 2. Если уже залогинен — редирект
+    function checkSession() {
+      try {
+        var s = JSON.parse(localStorage.getItem(SESSION_KEY));
+        if (s && s.username) {
+          window.location.href = s.role === 'admin' ? 'admin.html' : 'index.html';
+          return true;
+        }
+      } catch(e) {}
+      return false;
+    }
+
+    // 3. Попытка входа
+    function doLogin(username, password) {
+      var users = ensureAdmin();
+      var user = null;
+      for (var i = 0; i < users.length; i++) {
+        if (users[i].username === username && users[i].password === password) {
+          user = users[i];
+          break;
+        }
+      }
+      if (user) {
+        var session = { id: user.id, username: user.username, role: user.role, name: user.name };
+        try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch(e) {}
+        return user;
+      }
+      return null;
+    }
+
+    // Инициализация
+    ensureAdmin();
+    checkSession();
+
+    // 4. Форма
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value;
+      var btn      = document.getElementById('btn-submit');
+      var errBox   = document.getElementById('error-box');
+
+      if (!username || !password) {
+        showError('❌ Логин мен парольді толтырыңыз.');
+        return;
+      }
+
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Тексерілуде...';
+
+      setTimeout(function() {
+        var user = doLogin(username, password);
+        if (user) {
+          btn.textContent = '✓ Сәтті кірдіңіз!';
+          setTimeout(function() {
+            window.location.href = user.role === 'admin' ? 'admin.html' : 'index.html';
+          }, 500);
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'Кіру →';
+          showError('❌ Логин немесе пароль дұрыс емес. Қайта байқаңыз.');
+        }
+      }, 600);
+    });
+
+    function showError(msg) {
+      var errBox = document.getElementById('error-box');
+      errBox.textContent = msg;
+      errBox.style.display = 'block';
+      errBox.style.animation = 'none';
+      void errBox.offsetWidth;
+      errBox.style.animation = 'shake .4s ease';
+    }
+
+    // 5. Показать/скрыть пароль
+    document.getElementById('pw-eye').addEventListener('click', function() {
+      var inp = document.getElementById('password');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        this.textContent = '🙈';
+      } else {
+        inp.type = 'password';
+        this.textContent = '👁';
+      }
+    });
+  </script>
+</body>
+</html>
